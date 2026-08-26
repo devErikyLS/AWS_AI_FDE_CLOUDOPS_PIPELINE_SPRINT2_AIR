@@ -32,3 +32,8 @@ def test_health_content():
     data = response.json()
 
     assert data["status"] == "healthy"
+
+def test_home_content_type():
+    response = client.get("/")
+
+    assert response.headers["content-type"].startswith("application/json")
